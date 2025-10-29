@@ -28,7 +28,6 @@ public class AppointmentController:Controller
     public IActionResult Add(Appointment appointment)
     {
        
-            // 1️⃣ check if this time is booked BEFORE saving
             var isBooked = _db.Appointments.Any(a =>
                 a.DoctorId == appointment.DoctorId && a.AppointmentDate == appointment.AppointmentDate &&
                 a.AppointmentTime == appointment.AppointmentTime
@@ -47,7 +46,6 @@ public class AppointmentController:Controller
                 return View("Book", appointment);
             }
 
-            // 2️⃣ save now ONLY if no conflict
             _db.Appointments.Add(appointment);
             _db.SaveChanges();
 
@@ -61,6 +59,19 @@ public class AppointmentController:Controller
     {
         var appointments = _db.Appointments.Include(a => a.Doctor).ToList();
         return View(appointments);
+    }
+
+    [HttpPost]
+    public IActionResult Delete(int Id)
+    {
+        var appointment = _db.Appointments.Find(Id);
+        if (appointment == null)
+        {
+            return NotFound();
+        }
+        _db.Appointments.Remove(appointment);
+        _db.SaveChanges();
+        return RedirectToAction(nameof(GetAll));
     }
     
 }

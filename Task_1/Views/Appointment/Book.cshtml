@@ -1,46 +1,90 @@
 @model Appointment
-@if(TempData["Err"] != null)
+
+@if (TempData["Err"] != null)
 {
-    <div class="alert alert-danger">
+    <div class="alert alert-danger text-center fw-bold">
         @TempData["Err"]
     </div>
 }
 
-<h1>Book With @TempData["doc_name"]</h1>
+<div class="card shadow-sm mt-4 mx-auto" style="max-width:600px;">
+    <div class="card-body">
+        <h3 class="text-primary text-center mb-4">
+            Book with Dr. @TempData["doc_name"]
+        </h3>
 
-<form asp-controller="Appointment" asp-action="Add" method="post">
-    <input asp-for="DoctorId" type="hidden" value="@TempData["doc_id"]" />
-    
-    <div class="form-group">
-        <label asp-for="PName">Patient Name</label>
-        <input asp-for="PName" class="form-control" placeholder="Enter patient name" />
-        <span asp-validation-for="PName" class="text-danger"></span>
+        <form asp-controller="Appointment" asp-action="Add" method="post">
+            <input asp-for="DoctorId" type="hidden" value="@TempData["doc_id"]" />
+
+            <div class="mb-3">
+                <label asp-for="PName" class="form-label fw-bold">Patient Name</label>
+                <input asp-for="PName" class="form-control" placeholder="Enter your name..." />
+                <span asp-validation-for="PName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AppointmentDate" class="form-label fw-bold">Appointment Date</label>
+                <input asp-for="AppointmentDate" type="date" class="form-control" />
+                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Appointment Time</label>
+                <select asp-for="AppointmentTime" id="AppointmentTime" class="form-select"></select>
+                <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-3">
+                <i class="bi bi-check-circle"></i> Confirm Booking
+            </button>
+        </form>
     </div>
+</div>
 
-    <div class="form-group">
-        <label asp-for="AppointmentDate">Appointment Date</label>
-        <input asp-for="AppointmentDate" type="date" class="form-control" />
-        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
-    </div>
-
-    <div class="form-group">
-        <label asp-for="AppointmentTime">Appointment Time</label>
-        <input asp-for="AppointmentTime" type="time" class="form-control" />
-        <span asp-validation-for="AppointmentTime" class="text-danger"></span>
-    </div>
-    <br/>
-
-    <button type="submit" class="btn btn-primary">Book Appointment</button>
-</form>
 <script>
+
 document.querySelector('input[name="AppointmentDate"]').addEventListener('change', function () {
     const d = new Date(this.value);
-    const day = d.getDay(); // 0:Sunday → 6:Saturday
+    const day = d.getDay(); 
 
-    // منع الجمعة (5) والسبت (6)
     if (day === 5 || day === 6) {
-        alert("لا يمكن الحجز يوم الجمعة أو السبت");
-        this.value = ""; // يمسح التاريخ
+        alert("❌ لا يمكن الحجز يوم الجمعة أو السبت");
+        this.value = "";
     }
 });
+
+function generateTimeSlots(startTime, endTime, intervalMinutes) {
+    const times = [];
+    let start = new Date();
+    start.setHours(startTime.split(":")[0], startTime.split(":")[1], 0);
+
+    let end = new Date();
+    end.setHours(endTime.split(":")[0], endTime.split(":")[1], 0);
+
+    while (start <= end) {
+        times.push(new Date(start.getTime()));
+        start = new Date(start.getTime() + intervalMinutes * 60000);
+    }
+
+    return times;
+}
+
+function loadTimeSlots() {
+    const select = document.getElementById("AppointmentTime");
+    const slots = generateTimeSlots("10:00", "17:00", 30);
+
+    slots.forEach(t => {
+        const option = document.createElement("option");
+        const hh = t.getHours().toString().padStart(2, "0");
+        const mm = t.getMinutes().toString().padStart(2, "0");
+
+        option.value = `${hh}:${mm}:00`;
+        option.textContent = t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        select.appendChild(option);
+    });
+}
+
+loadTimeSlots();
+
 </script>
