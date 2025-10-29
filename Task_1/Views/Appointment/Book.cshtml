@@ -1,0 +1,46 @@
+@model Appointment
+@if(TempData["Err"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Err"]
+    </div>
+}
+
+<h1>Book With @TempData["doc_name"]</h1>
+
+<form asp-controller="Appointment" asp-action="Add" method="post">
+    <input asp-for="DoctorId" type="hidden" value="@TempData["doc_id"]" />
+    
+    <div class="form-group">
+        <label asp-for="PName">Patient Name</label>
+        <input asp-for="PName" class="form-control" placeholder="Enter patient name" />
+        <span asp-validation-for="PName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AppointmentDate">Appointment Date</label>
+        <input asp-for="AppointmentDate" type="date" class="form-control" />
+        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="AppointmentTime">Appointment Time</label>
+        <input asp-for="AppointmentTime" type="time" class="form-control" />
+        <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+    </div>
+    <br/>
+
+    <button type="submit" class="btn btn-primary">Book Appointment</button>
+</form>
+<script>
+document.querySelector('input[name="AppointmentDate"]').addEventListener('change', function () {
+    const d = new Date(this.value);
+    const day = d.getDay(); // 0:Sunday → 6:Saturday
+
+    // منع الجمعة (5) والسبت (6)
+    if (day === 5 || day === 6) {
+        alert("لا يمكن الحجز يوم الجمعة أو السبت");
+        this.value = ""; // يمسح التاريخ
+    }
+});
+</script>
