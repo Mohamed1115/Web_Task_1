@@ -73,5 +73,34 @@ public class AppointmentController:Controller
         _db.SaveChanges();
         return RedirectToAction(nameof(GetAll));
     }
-    
+
+    [HttpGet]
+    public IActionResult Edit(int Id)
+    {
+        var appointment = _db.Appointments.Find(Id);
+        if (appointment == null)
+        {
+            return NotFound();
+        }
+        TempData["doc_id"] = appointment.DoctorId;
+        
+        return View(appointment);
+    }
+
+    [HttpPost]
+    public IActionResult Edit_D(Appointment appointment)
+    {
+        var dbAppointment = _db.Appointments.Find(appointment.Id);
+        if (dbAppointment == null)
+        {
+            return NotFound();
+        }
+        dbAppointment.AppointmentDate = appointment.AppointmentDate;
+        dbAppointment.AppointmentTime = appointment.AppointmentTime;
+        dbAppointment.PName = appointment.PName;
+        _db.SaveChanges();
+        return RedirectToAction(nameof(GetAll));
+    }
+
+
 }

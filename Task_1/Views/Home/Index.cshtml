@@ -2,15 +2,178 @@
     ViewData["Title"] = "Welcome to Our Hospital";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome to Our Hospital</h1>
-    <p>Thank you for choosing our hospital for your healthcare needs.</p>
-    <p>Here, we strive to provide the highest quality medical care to our patients.</p>
-    <p>Learn more about our services and specialties:</p>
-    <ul class="list-group">
-        <li class="list-group-item">Internal Medicine</li>
-        <li class="list-group-item">Pediatrics</li>
-        <li class="list-group-item">Surgery</li>
-    </ul>
-    <p>If you have any questions or need assistance, please don't hesitate to contact us.</p>
+<div class="container py-4">
+    <!-- Hero Section -->
+    <section class="position-relative overflow-hidden rounded-3 shadow-sm mb-5">
+        <div class="ratio" style="--bs-aspect-ratio: 35%;">
+            <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1600&auto=format&fit=crop"
+                 alt="Hospital"
+                 class="w-100 h-100" style="object-fit: cover;">
+        </div>
+        <div class="position-absolute top-0 start-0 w-100 h-100"
+             style="background: linear-gradient(90deg, rgba(13,110,253,.85) 0%, rgba(13,110,253,.65) 40%, rgba(13,110,253,0) 100%);"></div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center">
+            <div class="p-4 p-md-5 text-white">
+                <h1 class="display-5 fw-bold">Your Health, Our Priority</h1>
+                <p class="lead mb-4 col-12 col-md-8">
+                    High-quality, patient‑centered care with experienced doctors across multiple specialties.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Doctor" asp-action="GetAll" class="btn btn-light btn-lg">
+                        <i class="bi bi-calendar2-check"></i> Book Appointment
+                    </a>
+                    <a asp-controller="Doctor" asp-action="Creat" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-person-plus"></i> Add Doctor
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="mb-5">
+        <div class="row g-3">
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <i class="bi bi-hospital text-primary fs-2"></i>
+                        <div>
+                            <div class="fw-bold fs-5">15+</div>
+                            <div class="text-secondary">Departments</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <i class="bi bi-people text-primary fs-2"></i>
+                        <div>
+                            <div class="fw-bold fs-5">80+</div>
+                            <div class="text-secondary">Specialists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <i class="bi bi-clipboard2-check text-primary fs-2"></i>
+                        <div>
+                            <div class="fw-bold fs-5">10k+</div>
+                            <div class="text-secondary">Appointments</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <i class="bi bi-shield-check text-primary fs-2"></i>
+                        <div>
+                            <div class="fw-bold fs-5">24/7</div>
+                            <div class="text-secondary">Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Grid -->
+    <section class="mb-5">
+        <h2 class="h4 fw-bold mb-3">Our Services</h2>
+        <div class="row g-4">
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm text-center p-3">
+                    <i class="bi bi-heart-pulse text-danger fs-1"></i>
+                    <div class="fw-bold mt-2">Internal Medicine</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm text-center p-3">
+                    <i class="bi bi-emoji-smile text-warning fs-1"></i>
+                    <div class="fw-bold mt-2">Pediatrics</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm text-center p-3">
+                    <i class="bi bi-scissors text-primary fs-1"></i>
+                    <div class="fw-bold mt-2">Surgery</div>
+                </div>
+            </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100 border-0 shadow-sm text-center p-3">
+                    <i class="bi bi-bandaid text-success fs-1"></i>
+                    <div class="fw-bold mt-2">Orthopedics</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="mb-5">
+        <h2 class="h4 fw-bold mb-3">What Patients Say</h2>
+        <div id="testimonials" class="carousel slide shadow-sm rounded-3" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active p-4">
+                    <blockquote class="blockquote mb-0">
+                        <p class="mb-2">Excellent care and friendly staff. Booking was effortless!</p>
+                        <footer class="blockquote-footer">Sara A.</footer>
+                    </blockquote>
+                </div>
+                <div class="carousel-item p-4">
+                    <blockquote class="blockquote mb-0">
+                        <p class="mb-2">Professional doctors and clean facilities. Highly recommended.</p>
+                        <footer class="blockquote-footer">Omar K.</footer>
+                    </blockquote>
+                </div>
+                <div class="carousel-item p-4">
+                    <blockquote class="blockquote mb-0">
+                        <p class="mb-2">Fast appointments and great follow-up.</p>
+                        <footer class="blockquote-footer">Noura M.</footer>
+                    </blockquote>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonials" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonials" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="mb-4">
+        <h2 class="h4 fw-bold mb-3">FAQs</h2>
+        <div class="accordion shadow-sm" id="faq">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q1">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
+                        How do I book an appointment?
+                    </button>
+                </h2>
+                <div id="a1" class="accordion-collapse collapse show" aria-labelledby="q1" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Go to the Doctors page, choose your doctor, then pick a date and time.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="q2">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+                        Can I edit or cancel my booking?
+                    </button>
+                </h2>
+                <div id="a2" class="accordion-collapse collapse" aria-labelledby="q2" data-bs-parent="#faq">
+                    <div class="accordion-body">
+                        Yes, you can edit or cancel from the Appointments page if available.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>

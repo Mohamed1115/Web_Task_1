@@ -1,48 +1,65 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>@ViewData["Title"] - Hospital</title>
+    <meta name="theme-color" content="#0d6efd"/>
+    <title>@(string.IsNullOrWhiteSpace(Convert.ToString(ViewData["Title"])) ? "Hospital" : $"{ViewData["Title"]} - Hospital")</title>
     <script type="importmap"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
     <link rel="stylesheet" href="~/Task_1.styles.css" asp-append-version="true"/>
+    <style>
+        html, body { height: 100%; }
+        body { display: flex; flex-direction: column; }
+        .app-content { flex: 1 0 auto; display: flex; flex-direction: column; }
+        footer { flex-shrink: 0; }
+        .navbar-brand { font-weight: 700; letter-spacing: .2px; }
+        .nav-link.active { font-weight: 600; }
+    </style>
 </head>
 <body>
+@{
+    var currentController = Convert.ToString(ViewContext.RouteData.Values["controller"]) ?? string.Empty;
+    var currentAction = Convert.ToString(ViewContext.RouteData.Values["action"]) ?? string.Empty;
+}
 <header>
-    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm bg-body-tertiary border-bottom mb-3" aria-label="Main navigation">
         <div class="container-fluid">
             <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Hospital</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                <ul class="navbar-nav flex-grow-1">
+            <div id="mainNavbar" class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav me-auto mb-2 mb-sm-0">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        <a class="nav-link @(currentController == "Home" ? "active" : null)" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Doctor" asp-action="GetAll">Doctors</a>
+                        <a class="nav-link @(currentController == "Doctor" ? "active" : null)" asp-area="" asp-controller="Doctor" asp-action="GetAll">Doctors</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Appointment" asp-action="GetAll">Book an appointment</a>
+                        <a class="nav-link @(currentController == "Appointment" ? "active" : null)" asp-area="" asp-controller="Appointment" asp-action="GetAll">Book an appointment</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 </header>
-<div class="container">
+<div class="container app-content">
     <main role="main" class="pb-3">
         @RenderBody()
     </main>
 </div>
 
-<footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2025 - Task_1 - <a asp-area="" asp-controller="Doctors" asp-action="BookAppointment">Book an appointment</a>
+<footer class="border-top footer text-muted py-3">
+    <div class="container d-flex justify-content-between align-items-center">
+        <span>&copy; @DateTime.Now.Year - Hospital</span>
+        <div class="d-flex gap-3">
+            <a class="link-secondary" asp-area="" asp-controller="Doctor" asp-action="GetAll">Doctors</a>
+            <a class="link-secondary" asp-area="" asp-controller="Appointment" asp-action="GetAll">Book</a>
+        </div>
     </div>
 </footer>
 <script src="~/lib/jquery/dist/jquery.min.js"></script>

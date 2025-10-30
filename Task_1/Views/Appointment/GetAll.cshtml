@@ -1,40 +1,146 @@
 @model IEnumerable<Appointment>
+@{
+    var items = Model?.ToList() ?? new List<Appointment>();
+    var doctorNames = items
+        .Where(a => a?.Doctor != null && !string.IsNullOrWhiteSpace(a.Doctor.Name))
+        .Select(a => a.Doctor.Name)
+        .Distinct()
+        .OrderBy(n => n)
+        .ToList();
+}
 
-<table class="table table-striped table-bordered">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Patient Name</th>
-        <th>Doctor</th>
-        <th>Specialization</th>
-        <th>Date</th>
-        <th>Time</th>
-        <th>Actions</th>
-    </tr>
-    </thead>
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="m-0 text-primary">Appointments <span class="badge bg-secondary">@items.Count</span></h2>
+        <div class="d-flex gap-2">
+            <a asp-controller="Doctor" asp-action="GetAll" class="btn btn-outline-secondary">Doctors</a>
+        </div>
+    </div>
 
-    <tbody>
-    @foreach (var item in Model)
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label fw-bold">Search by patient name</label>
+                    <input id="searchName" type="text" class="form-control" placeholder="Type a patient name..." />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">Filter by doctor</label>
+                    <select id="filterDoctor" class="form-select">
+                        <option value="">All doctors</option>
+                        @foreach (var d in doctorNames)
+                        {
+                            <option value="@d">@d</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label fw-bold">Filter by date</label>
+                    <input id="filterDate" type="date" class="form-control" />
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @if (!items.Any())
     {
-        <tr>
-            <td>@item.Id</td>
-            <td>@item.PName</td>
-            <td>@item.Doctor.Name</td>
-            <td>@item.Doctor.Specialization</td>
-            <td>@item.AppointmentDate.ToShortDateString()</td>
-            <td>@item.AppointmentTime</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
-
-                <form asp-action="Delete" asp-route-id="@item.Id" method="post" 
-                      onsubmit="return confirm('Are you sure you want to delete this appointment?');"
-                      style="display:inline-block;">
-                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                </form>
-            </td>
-
-        </tr>
+        <div class="text-center py-5">
+            <div class="display-6 text-muted">No appointments</div>
+            <p class="text-secondary">Create a booking from the doctors page.</p>
+            <a asp-controller="Doctor" asp-action="GetAll" class="btn btn-primary">
+                <i class="bi bi-calendar-plus"></i> Book Now
+            </a>
+        </div>
     }
-    </tbody>
+    else
+    {
+        <div class="table-responsive shadow-sm rounded-3">
+            <table class="table table-hover align-middle m-0">
+                <thead class="table-light sticky-top">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Patient</th>
+                        <th scope="col">Doctor</th>
+                        <th scope="col">Specialization</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Time</th>
+                        <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="apptBody">
+                @foreach (var item in items)
+                {
+                    var dateString = item.AppointmentDate.ToString("yyyy-MM-dd");
+                    var timeString = item.AppointmentTime.ToString(@"hh\:mm");
+                    <tr data-pname="@item.PName" data-doctor="@item.Doctor?.Name" data-date="@dateString">
+                        <td>@item.Id</td>
+                        <td class="fw-semibold">@item.PName</td>
+                        <td>@item.Doctor?.Name</td>
+                        <td><span class="badge bg-info text-dark">@item.Doctor?.Specialization</span></td>
+                        <td>@item.AppointmentDate.ToShortDateString()</td>
+                        <td>@timeString</td>
+                        <td class="text-end">
+                            <div class="d-inline-flex gap-2">
+                                <a asp-controller="Appointment" asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Delete this appointment?');">
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div id="noRows" class="text-center py-5 d-none">
+            <div class="h4 text-muted">No results match your filters</div>
+            <p class="text-secondary">Clear one or more filters and try again.</p>
+            <button type="button" class="btn btn-outline-secondary" id="clearAll">Clear filters</button>
+        </div>
+    }
+</div>
 
-</table>
+<style>
+    thead.sticky-top { top: 0; }
+</style>
+
+<script>
+    (function(){
+        const q = document.getElementById('searchName');
+        const d = document.getElementById('filterDoctor');
+        const dt = document.getElementById('filterDate');
+        const body = document.getElementById('apptBody');
+        const noRows = document.getElementById('noRows');
+        const clearBtn = document.getElementById('clearAll');
+
+        function norm(s){ return (s||'').toString().toLowerCase().trim(); }
+
+        function apply(){
+            if(!body) return;
+            const nameQ = norm(q?.value);
+            const docQ = norm(d?.value);
+            const dateQ = (dt?.value||'').trim();
+            let visible = 0;
+
+            body.querySelectorAll('tr').forEach(tr => {
+                const pname = norm(tr.getAttribute('data-pname'));
+                const doctor = norm(tr.getAttribute('data-doctor'));
+                const dateVal = (tr.getAttribute('data-date')||'').trim();
+
+                const okName = !nameQ || pname.includes(nameQ);
+                const okDoc = !docQ || doctor === docQ;
+                const okDate = !dateQ || dateVal === dateQ;
+                const show = okName && okDoc && okDate;
+                tr.classList.toggle('d-none', !show);
+                if(show) visible++;
+            });
+            if(noRows) noRows.classList.toggle('d-none', visible !== 0);
+        }
+
+        q?.addEventListener('input', apply);
+        d?.addEventListener('change', apply);
+        dt?.addEventListener('change', apply);
+        clearBtn?.addEventListener('click', function(){ if(q) q.value=''; if(d) d.value=''; if(dt) dt.value=''; apply(); });
+        apply();
+    })();
+</script>

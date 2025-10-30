@@ -1,0 +1,96 @@
+@model Appointment
+
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger text-center fw-bold">
+        @TempData["Err"]
+    </div>
+}
+
+<div class="card shadow-sm mt-4 mx-auto" style="max-width:600px;">
+    <div class="card-body">
+        <h3 class="text-primary text-center mb-4">
+            Edit Appointment
+        </h3>
+
+        <form asp-controller="Appointment" asp-action="Edit_D" method="post">
+            <input asp-for="Id" type="hidden" />
+            <input asp-for="DoctorId" type="hidden" />
+
+            <div class="mb-3">
+                <label asp-for="PName" class="form-label fw-bold">Patient Name</label>
+                <input asp-for="PName" class="form-control" />
+                <span asp-validation-for="PName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AppointmentDate" class="form-label fw-bold">Appointment Date</label>
+                <input asp-for="AppointmentDate" type="date" class="form-control" />
+                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Appointment Time</label>
+                <select asp-for="AppointmentTime" id="AppointmentTime" class="form-select" data-current-time="@Model.AppointmentTime.ToString(@"hh\:mm\:ss")"></select>
+                <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-3">
+                <i class="bi bi-check-circle"></i> Save Changes
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+(function(){
+    const dateInput = document.querySelector('input[name="AppointmentDate"]');
+    if (dateInput) {
+        dateInput.addEventListener('change', function () {
+            const d = new Date(this.value);
+            if (!isNaN(d.getTime())) {
+                const day = d.getDay();
+                if (day === 5 || day === 6) {
+                    alert("❌ لا يمكن الحجز يوم الجمعة أو السبت");
+                    this.value = "";
+                }
+            }
+        });
+    }
+
+    function generateTimeSlots(startTime, endTime, intervalMinutes) {
+        const times = [];
+        const [sh, sm] = startTime.split(":").map(Number);
+        const [eh, em] = endTime.split(":").map(Number);
+        let start = new Date(); start.setHours(sh||0, sm||0, 0, 0);
+        let end = new Date(); end.setHours(eh||0, em||0, 0, 0);
+        while (start <= end) {
+            times.push(new Date(start.getTime()));
+            start = new Date(start.getTime() + intervalMinutes * 60000);
+        }
+        return times;
+    }
+
+    function pad2(v){ return v.toString().padStart(2, '0'); }
+
+    function loadTimeSlots() {
+        const select = document.getElementById("AppointmentTime");
+        if (!select) return;
+        const slots = generateTimeSlots("10:00", "17:00", 30);
+        const current = (select.getAttribute('data-current-time') || '').trim();
+        select.innerHTML = '';
+        slots.forEach(t => {
+            const hh = pad2(t.getHours());
+            const mm = pad2(t.getMinutes());
+            const value = `${hh}:${mm}:00`;
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = t.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            if (current && value === current) option.selected = true;
+            select.appendChild(option);
+        });
+    }
+
+    loadTimeSlots();
+})();
+</script>

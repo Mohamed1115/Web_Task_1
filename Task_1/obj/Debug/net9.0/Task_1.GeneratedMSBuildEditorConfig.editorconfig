@@ -32,28 +32,24 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXBwb2ludG1lbnQvQm9vay5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Appointment/GetAll.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXBwb2ludG1lbnQvR2V0QWxsLmNzaHRtbA==
+[/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Appointment/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXBwb2ludG1lbnQvRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Doctor/CompleteAppointment.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdG9yL0NvbXBsZXRlQXBwb2ludG1lbnQuY3NodG1s
+[/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Appointment/GetAll.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvQXBwb2ludG1lbnQvR2V0QWxsLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Doctor/Creat.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdG9yL0NyZWF0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
+[/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Doctor/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdG9yL0VkaXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Doctor/GetAll.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdG9yL0dldEFsbC5jc2h0bWw=
-build_metadata.AdditionalFiles.CssScope = 
-
-[/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Doctor/Index.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdG9yL0luZGV4LmNzaHRtbA==
-build_metadata.AdditionalFiles.CssScope = 
-
-[/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Doctor/ReservationsManagement.cshtml]
-build_metadata.AdditionalFiles.TargetPath = Vmlld3MvRG9jdG9yL1Jlc2VydmF0aW9uc01hbmFnZW1lbnQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [/home/mohamed/Code/Net/WEP/Task_1/Task_1/Views/Home/Index.cshtml]
